@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Ro‘yxatdan o‘tish</title>
+  <style>
+    body { background: #fafafa; font-family: Arial; }
+    .card { width: 320px; margin: 40px auto; padding: 30px;
+            text-align: center; background: #fff;
+            border: 1px solid #dbdbdb; }
+    .logo { font-size: 34px; font-family: cursive; }
+    input, button { width: 100%; padding: 9px; margin: 4px 0;
+                    box-sizing: border-box; }
+    input { border: 1px solid #dbdbdb; background: #fafafa; }
+    button { border: 0; background: #0095f6; color: #fff; }
+    .xato { color: #ed4956; font-size: 14px; }
+  </style>
+</head>
+<body>
+<form method="post" class="card">
+    <div class="logo">K720gram</div>
+    {% csrf_token %}
+    <input name="username" placeholder="Foydalanuvchi nomi" required>
+    <input type="password" name="parol" placeholder="Parol" required>
+    {% if xato %}<p class="xato">{{ xato }}</p>{% endif %}
+    <button type="submit">Kirish</button>
+    <p>Hisobingiz yo‘qmi?
+       <a href="{% url 'user:register' %}">Ro‘yxatdan o‘ting</a></p>
+</form>
+</body>
+</html>

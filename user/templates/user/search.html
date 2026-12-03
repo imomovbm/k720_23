@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Ro‘yxatdan o‘tish</title>
+  <style>
+    body { background: #fafafa; font-family: Arial; }
+    .card { width: 320px; margin: 40px auto; padding: 30px;
+            text-align: center; background: #fff;
+            border: 1px solid #dbdbdb; }
+    .logo { font-size: 34px; font-family: cursive; }
+    input, button { width: 100%; padding: 9px; margin: 4px 0;
+                    box-sizing: border-box; }
+    input { border: 1px solid #dbdbdb; background: #fafafa; }
+    button { border: 0; background: #0095f6; color: #fff; }
+    .xato { color: #ed4956; font-size: 14px; }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">K720gram</div>
+  <input id="q" placeholder="Ism yoki username" autocomplete="off">
+  <div id="natija"></div>
+</div>
+<script>
+  var input = document.getElementById('q');
+  var natija = document.getElementById('natija');
+  input.addEventListener('input', function () {
+    var q = input.value.trim();
+    if (!q) { natija.textContent = ''; return; }
+    fetch("{% url 'user:api_users' %}?q=" + encodeURIComponent(q))
+      .then(function (r) { return r.json(); })
+      .then(function (users) {
+        natija.textContent = users.length ? '' : 'Hech kim topilmadi';
+        users.forEach(function (u) {
+          var a = document.createElement('a');
+          a.href = u.profile_url;
+          a.textContent = '@' + u.username;
+          var p = document.createElement('p');
+          p.append(a, ' — ' + u.first_name + ' ' + u.last_name);
+          natija.appendChild(p);
+        });
+      });
+  });
+</script>
+
+</body>
+</html>

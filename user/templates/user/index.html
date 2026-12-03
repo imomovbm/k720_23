@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Foydalanuvchilar ro'yxati</title>
+</head>
+<body>
+    <h1>Foydalanuvchilar ro'yxati</h1>
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>№</th><th>Ism</th><th>Familya</th>
+            <th>Login</th><th>Telefon raqami</th>
+        </tr>
+        {% for p in profillar %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ p.user.first_name }}</td>
+            <td>{{ p.user.last_name }}</td>
+            <td>{{ p.user.username }}</td>
+            <td>{{ p.phone|default:"—" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">Foydalanuvchi yo'q.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
